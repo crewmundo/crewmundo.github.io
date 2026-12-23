@@ -1048,7 +1048,7 @@ function listView(){
   fundBox();
 }
 /* everything in one file, papers too; those still only in the portal come down first */
-const teamCopy=async()=>saveBlob("globeaid-team-copy-"+iso(new Date())+".json",await copyBlob());
+const teamCopy=async()=>saveBlob("crewmundo-team-copy-"+iso(new Date())+".json",await copyBlob());
 async function copyBlob(){for(const w of D.rows)if(w.nd)await getDocs(w);const pack=x=>x.box?{iv:b64(x.iv),salt:b64(x.salt),box:b64(x.box)}:x,o={app:"globeaid-team",...pack(await seal()),docs:{}};for(const w of D.rows)if(w.dn){const x=await kv("readonly",0,"d:"+w.u);if(x)o.docs[w.u]=pack(x)}return new Blob([JSON.stringify(o)],{type:"application/json"})}
 const b64=a=>{let s="";for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode(...a.subarray(i,i+32768));return btoa(s)},u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 function askPw(){return new Promise(ok=>{const d=$("dlg");let v=null;d.innerHTML=`<form class="stack" id="af"><label>${t("pw")}<input type="password" id="ap"></label><div class="row"><button class="btn k">${t("unlock")}</button><button type="button" class="btn" id="ax">${t("cancel")}</button></div></form>`;if(!d.open)d.showModal();$("af").onsubmit=e=>{e.preventDefault();v=$("ap").value;d.close()};$("ax").onclick=()=>d.close();d.addEventListener("close",()=>ok(v),{once:true})})}
@@ -2016,7 +2016,7 @@ function bindTools(){
   $("sh").onclick=()=>{const x=summary();if(navigator.share)navigator.share({text:x}).catch(()=>{});else open("https://wa.me/?text="+encodeURIComponent(x),"_blank","noopener")};
   $("cs").onclick=()=>{const pd=perDay(S.days,rates().d,rates().w,rates().flat),seen={},q=x=>{x=String(x??"");if(/^[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'};
     save("work-hours-"+month+".csv","\ufeff"+[["date","from","to","brk","kind","total","ot","note"].map(k=>q(t(k)))].concat(sorted().filter(e=>e.d.startsWith(month)).map(e=>{const o=seen[e.d]?0:pd[e.d].ot;seen[e.d]=1;return[e.d,e.s,e.e,+e.b||0,q(t("k_"+e.t)),Math.round(shiftH(e)*100)/100,Math.round(o*100)/100,q(e.n)]})).map(r=>r.join(",")).join("\r\n"),"text/csv;charset=utf-8")};
-  $("bk").onclick=()=>save("globeaid-work-copy-"+iso(new Date())+".json",JSON.stringify({...S,app:"globeaid-work"}),"application/json");
+  $("bk").onclick=()=>save("crewmundo-hours-copy-"+iso(new Date())+".json",JSON.stringify({...S,app:"globeaid-work"}),"application/json");
   $("rs").onclick=()=>$("fl").click();
   $("fl").onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());if(o.app!=="globeaid-work"||!Array.isArray(o.days))throw 0;
     const ok=o.days.filter(x=>/^\d{4}-\d\d-\d\d$/.test(x.d)&&/^\d\d:\d\d$/.test(x.s)&&/^\d\d:\d\d$/.test(x.e)).map(x=>({id:0,d:x.d,s:x.s,e:x.e,b:Math.max(0,+x.b||0),t:["n","r","h"].includes(x.t)?x.t:"n",n:String(x.n||"").slice(0,120)}));
