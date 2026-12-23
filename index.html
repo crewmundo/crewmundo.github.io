@@ -1578,7 +1578,7 @@ let cs="";const NOSITE="\u0000";
 const siteOf=(w,m=month)=>{const x=w.m[m];return(x&&x.site!=null?x.site:w.site)||""};
 const inSite=w=>!cs||(cs===NOSITE?!siteOf(w):siteOf(w)===cs);
 const sitesAll=()=>[...new Set([...Object.keys(D.sites||{}),...D.rows.flatMap(w=>Object.values((w.m[month]||{days:{}}).days).map(y=>y.s)),...D.rows.map(w=>siteOf(w)),...D.rows.map(w=>w.site)].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
-const siteName=v=>{v=String(v||"").trim().replace(/\s+/g," ").slice(0,80);return sitesAll().find(s=>fold(s)===fold(v))||v};
+const siteName=v=>{v=String(v||"").trim().replace(/\s+/g," ").slice(0,80);const A=sitesAll(),l=v?A.filter(s=>fold(s).startsWith(fold(v)+",")):[];return A.find(s=>fold(s)===fold(v))||(l.length===1?l[0]:v)};
 /* a move counts from the month on screen: months already worked keep the company they were worked in */
 function setSite(w,v){v=siteName(v);if(v===siteOf(w)&&v===w.site)return;for(const m in w.m)if(m<month&&w.m[m].site==null&&(Object.keys(w.m[m].days).length||w.m[m].tot))w.m[m].site=w.site||"";w.site=v;for(const m in w.m)if(m>=month)delete w.m[m].site;if(v&&!D.sites[v])D.sites[v]={}}
 const siteList=id=>`<datalist id="${id}">${sitesAll().map(s=>`<option value="${esc(s)}">`).join("")}</datalist>`;
@@ -1872,7 +1872,7 @@ function above(rows,row,name){const o={m:"",comp:"",site:"",day:"",two:""},cells
   for(const[a]of cells)if(!o.m&&a.length<90)o.m=mon(a);if(!o.m)for(const r of rows.slice(0,Math.max(0,Math.min(row,20))))for(const x of r)if(!o.m&&typeof x==="number"&&x>40000&&x<60000)o.m=toDate(x).slice(0,7);if(!o.m)o.m=mon(String(name||""));
   for(const[a]of cells){const u=a.match(/(\d{1,2})(?:st|nd|rd|th)?[\s-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,'’-]*(20\d\d)?\s*(?:-|–|—|to|till|until)\s*(\d{1,2})(?:st|nd|rd|th)?[\s-]*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?[\s,'’-]*(20\d\d)/i);if(u&&u[2].toLowerCase()!==u[5].toLowerCase()){o.m=u[6]+"-"+pad(MON.indexOf(u[5].toLowerCase())+1);o.two=1}
     const v=a.match(/(?:^|[^\d])(\d{1,2})(?:st|nd|rd|th)?[\s-]+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s,-]+(20\d\d)/i);if(v&&!o.day&&+v[1]>0&&+v[1]<32)o.day=v[3]+"-"+pad(MON.indexOf(v[2].toLowerCase())+1)+"-"+pad(+v[1]);
-    const w=a.match(/^(client|customer|main contractor|principal)( name)?\s*[:：-]\s*([^|·]+)/i);if(w&&!o.site)o.site=w[3].trim().slice(0,80);const c=a.match(/^(contractor|sub-?contractor)( name)?\s*[:：-]\s*([^|·]+)/i);if(c&&!o.comp)o.comp=c[3].trim()}
+    const w=a.match(/^(client|customer|main contractor|principal)( name)?\s*[:：-]\s*([^|·]+)/i);if(w&&!o.site){const j=a.match(/\bproject( name)?\s*[:：-]\s*([^|·]+)/i);o.site=[w[3].trim(),j&&j[2].trim().replace(/\s+/g," ")].filter(Boolean).join(", ").slice(0,80)}const c=a.match(/^(contractor|sub-?contractor)( name)?\s*[:：-]\s*([^|·]+)/i);if(c&&!o.comp)o.comp=c[3].trim()}
   for(const[a,b]of cells){if(o.comp)break;if(/^(client|customer|main contractor|principal)\b/i.test(a))continue;const l=a.match(/^(company|employer|firm|کمپنی|कंपनी|الشركة|شركة)( name)?\s*[:：-]?\s*(.*)$/i);if(l&&(l[3]||b))o.comp=l[3]||b;else if(a.length<81&&/\b(sdn|bhd|ltd|llc|l\.l\.c|pvt|limited|company|enterprise|construction|builders|contracting|trading|corporation|inc|gmbh)\b/i.test(a)&&!/time ?sheet|payroll|salary|attendance|month/i.test(a))o.comp=a}
   o.comp=o.comp.slice(0,80);return o}
 const mAdd=(m,n)=>{const d=new Date(Date.UTC(+m.slice(0,4),+m.slice(5)-1+n,1));return d.toISOString().slice(0,7)};
