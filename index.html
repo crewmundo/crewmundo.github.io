@@ -155,6 +155,7 @@ body[data-tab=fill] nav.bar,body[data-tab=fill] footer,body[data-tab=fill] #inst
 #cbx{position:fixed;inset:0;z-index:40;background:var(--steel);display:grid;grid-template-rows:auto minmax(0,1fr)}
 .cbb{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem .75rem;background:#fff;border-bottom:1px solid var(--line)}.cbb b{flex:1 1 8rem;min-width:0;overflow-wrap:anywhere}.cbb .btn{width:auto;margin:0}
 .cbf{position:relative;overflow:auto;background:#fff;direction:ltr}#cdot{position:sticky;top:0;left:0;display:block;width:3px;height:3px;margin-bottom:-3px;z-index:2}.cbf iframe{border:0;display:block}
+.wel{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;margin-top:1.1rem;font-size:1.15rem}.wel button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .8rem;border:1.5px solid #fff;border-radius:8px;background:rgba(9,18,36,.45);color:#fff;font-weight:650;font-size:1rem;cursor:pointer}.wel button[hidden]{display:none}.vest .wel+h1{padding-top:1rem}.app .wel{margin-top:.8rem}.app .wel~.roles{margin-top:1.2rem}
 /* home */
 #hero h1{font-size:clamp(1.8rem,7.4vw,3.2rem);letter-spacing:-.01em}html[lang=ur] #hero h1,html[lang=ar] #hero h1,html[lang=hi] #hero h1,html[lang=ne] #hero h1,html[lang=bn] #hero h1{letter-spacing:0}
 .roles button:first-child{background:var(--go);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
@@ -224,7 +225,7 @@ nav.bar button{flex:0 0 auto;max-width:none;min-height:64px;grid-auto-flow:colum
 </head>
 <body>
 <header class="vest"><div id="ph" aria-hidden="true"></div><div class="w"><div class="top"><a href="./">CrewMundo</a><button type="button" class="ctry" id="lang"></button><button type="button" id="acc"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.500c0-4.200 3.600-6.500 8-6.500s8 2.300 8 6.500"/></svg></button></div></div>
-<div class="w" id="hero"><div class="place"><button type="button" class="ctry" id="hc"></button><span id="tg"></span></div><p id="ck"></p><h1 id="head">Work hours, pay and team in one place</h1><p id="sub">Free for employees, freelancers and businesses in every country. What you write stays on this device.</p><div class="roles"><button type="button" id="rw">My own work</button><button type="button" id="re">My team</button></div><button type="button" id="inst2" hidden><img src="icon-192.png" width="36" height="36" alt=""><span id="insl"></span></button><p id="cap"></p></div><div class="stripes" id="stripes"><i></i></div></header>
+<div class="w" id="hero"><div class="place"><button type="button" class="ctry" id="hc"></button><span id="tg"></span></div><p id="ck"></p><p class="wel"><b id="wl">Welcome to CrewMundo</b><button type="button" id="wb"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span>Listen</span></button></p><h1 id="head">Work hours, pay and team in one place</h1><p id="sub">Free for employees, freelancers and businesses in every country. What you write stays on this device.</p><div class="roles"><button type="button" id="rw">My own work</button><button type="button" id="re">My team</button></div><button type="button" id="inst2" hidden><img src="icon-192.png" width="36" height="36" alt=""><span id="insl"></span></button><p id="cap"></p></div><div class="stripes" id="stripes"><i></i></div></header>
 <p class="now w" id="nw" hidden></p>
 <main id="main" class="w" tabindex="-1" style="outline:0"><section class="stack"><p>CrewMundo keeps your work hours, counts overtime and pay, prints a payslip with photo for everyone in a team, and checks passports and job offers. It needs JavaScript to run.</p></section></main>
 <div class="w" style="padding-bottom:1rem"><button class="btn" id="inst" type="button" hidden></button></div>
@@ -841,6 +842,13 @@ add("fl_bad","This link is not complete. Ask for it again.¦یہ لنک ادھو
 add("fl_key","This answer belongs to a team on another device. Open it in the browser where you made the link.¦یہ جواب کسی اور ڈیوائس کی ٹیم کا ہے۔ اسے اسی براؤزر میں کھولیں جہاں لنک بنایا تھا۔¦यह जवाब किसी और डिवाइस की टीम का है। इसे उसी ब्राउज़र में खोलें जहाँ लिंक बनाया था।¦এই উত্তর অন্য ডিভাইসের দলের। যে ব্রাউজারে লিংক বানিয়েছিলেন সেখানে খুলুন।¦यो जवाफ अर्को डिभाइसको टोलीको हो। लिंक बनाएकै ब्राउजरमा खोल्नुहोस्।¦هذه الإجابة تخص فريقاً على جهاز آخر. افتحها في المتصفح الذي أنشأت فيه الرابط.¦Jawaban ini milik tim di perangkat lain. Buka di browser tempat tautan dibuat.¦Esta respuesta es de un equipo de otro dispositivo. Ábrela en el navegador donde creaste el enlace.¦Cette réponse appartient à une équipe sur un autre appareil. Ouvrez-la dans le navigateur où le lien a été créé.¦Esta resposta é de uma equipa noutro dispositivo. Abra-a no navegador onde criou o link.¦Этот ответ относится к команде на другом устройстве. Откройте его в браузере, где создана ссылка.¦此回复属于另一设备上的团队。请在创建链接的浏览器中打开。¦Jawapan ini milik pasukan pada peranti lain. Buka dalam pelayar tempat pautan dibuat.");
 }
 
+/* ---- the welcome ---- */
+{const add=(k,s)=>{const a=s.split("¦");if(a.length!==13)throw k+a.length;T[k]=a};
+add("wel","Welcome to CrewMundo¦CrewMundo میں خوش آمدید¦CrewMundo में आपका स्वागत है¦CrewMundo-তে স্বাগতম¦CrewMundo मा स्वागत छ¦أهلًا بك في CrewMundo¦Selamat datang di CrewMundo¦Te damos la bienvenida a CrewMundo¦Bienvenue sur CrewMundo¦Boas-vindas ao CrewMundo¦Добро пожаловать в CrewMundo¦欢迎使用 CrewMundo¦Selamat datang ke CrewMundo");
+add("wel_l","Your work hours, your pay and your team, all in one place.¦آپ کے کام کے گھنٹے، آپ کی تنخواہ اور آپ کی ٹیم، سب ایک جگہ۔¦आपके काम के घंटे, आपका वेतन और आपकी टीम, सब एक जगह।¦আপনার কাজের ঘণ্টা, বেতন ও টিম, সব এক জায়গায়।¦तपाईंको कामको घण्टा, तलब र टिम, सबै एकै ठाउँमा।¦ساعات عملك وراتبك وفريقك، كلها في مكان واحد.¦Jam kerja, gaji, dan tim Anda, semuanya di satu tempat.¦Tus horas de trabajo, tu sueldo y tu equipo, todo en un solo lugar.¦Vos heures de travail, votre paie et votre équipe, au même endroit.¦As suas horas de trabalho, o seu salário e a sua equipa, tudo num só lugar.¦Рабочие часы, зарплата и команда в одном месте.¦您的工时、工资和团队，都在一处。¦Waktu kerja, gaji dan pasukan anda, semuanya di satu tempat.");
+add("wel_b","Listen¦سنیں¦सुनें¦শুনুন¦सुन्नुहोस्¦استمع¦Dengarkan¦Escuchar¦Écouter¦Ouvir¦Слушать¦收听¦Dengar");
+add("fl_mp","Several people were found in this file. Use a file or picture with only your own passport.¦اس فائل میں کئی لوگ ملے۔ صرف اپنے پاسپورٹ والی فائل یا تصویر دیں۔¦इस फ़ाइल में कई लोग मिले। सिर्फ़ अपने पासपोर्ट वाली फ़ाइल या तस्वीर दें।¦এই ফাইলে কয়েকজনকে পাওয়া গেছে। শুধু নিজের পাসপোর্টের ফাইল বা ছবি দিন।¦यो फाइलमा धेरै जना भेटिए। आफ्नो राहदानी मात्र भएको फाइल वा तस्बिर दिनुहोस्।¦وُجد عدة أشخاص في هذا الملف. استخدم ملفًا أو صورة لجواز سفرك فقط.¦Ada beberapa orang di berkas ini. Gunakan berkas atau foto paspor Anda sendiri saja.¦Hay varias personas en este archivo. Usa un archivo o una foto solo de tu pasaporte.¦Ce fichier contient plusieurs personnes. Utilisez un fichier ou une photo de votre passeport seul.¦Este ficheiro tem várias pessoas. Use um ficheiro ou uma foto só do seu passaporte.¦В файле несколько человек. Выберите файл или фото только своего паспорта.¦此文件中有多个人。请只使用您本人护照的文件或照片。¦Fail ini ada beberapa orang. Guna fail atau gambar pasport anda sahaja.");}
+
 /* Overtime rules we could check. o overtime, r rest day, h public holiday (times the normal hourly wage),
    rm/hm the same for people on a monthly wage where it differs, d/w normal hours, m hours used to turn a monthly wage into an hourly one.
    A missing r or h means we did not find a clear rate, so the overtime rate is shown and the person is asked to check. */
@@ -976,6 +984,15 @@ function td1(a,b,c){a=clean(a);b=clean(b);const m=b.match(/([0-9OILSBZGQD]{7})([
   const r={kind:"id",line:"",num:num.replace(/</g,""),nat,country:A3[nat],iss:A3[iss],opt:l1.slice(15,30).replace(/</g,""),dob:ymd(dob,1),exp:ymd(exp),sex:l2[7]};r.okNum=l1[14]==="<"?true:cd(num)===+k;r.okDob=!!r.dob&&cd(dob)===+digs(l2[6]);r.okExp=!!r.exp&&cd(exp)===+digs(l2[14]);r.okNat=nat in A3;r.sc=r.okNum+r.okDob+r.okExp+r.okNat;
   r.okAll=/\d/.test(digs(l2[29]))?cd(l1.slice(5,30)+l2.slice(0,7)+l2.slice(8,15)+l2.slice(18,29))===+digs(l2[29]):null;r.ok=r.okNum&&r.okDob&&r.okExp&&r.okNat&&r.okAll!==false;
   const n=clean(c||"").replace(/[0-9]/g,"").replace(/<{3,}.*$/,"").replace(/<+$/,"").match(/^([A-Z<]+?)<<([A-Z<]+)$/);r.name=n?(n[2]+" "+n[1]).replace(/<+/g," ").trim():"";return r}
+
+/* The sign "<" between the names is often read as C, S, K or L. The same line is read more than once: a place that is read
+   differently each time, or as "<" once, is a gap and not a letter. A name that stays doubtful is left out. */
+function nameVote(texts,nat){const F=/[CSKLEG<]/,X=[],viz=[];for(const t of texts)for(const l of t.split("\n").map(clean)){const i=l.search(new RegExp("P[A-Z<]"+(nat||"[A-Z]{3}")));if(i<0||l.length<30||i>6){viz.push(l);continue}X.push(l.slice(i+5).replace(/[0-9]/g,c=>({0:"O",1:"I",5:"S",8:"B",2:"Z",6:"G"}[c]||"")).replace(/[<CKLS][<CKLSEGR]{6,}[^]*$/,""))}
+  if(!X.length)return"";const base=X.reduce((a,b)=>b.length>a.length&&X.filter(x=>x.length===b.length).length>=X.filter(x=>x.length===a.length).length?b:a),V=X.filter(x=>Math.abs(x.length-base.length)<=3&&[...base].filter((c,i)=>x[i]===c||F.test(c)&&F.test(x[i]||"")).length>=base.length*.7),n=Math.max(...V.map(x=>x.length));let o=[];
+  for(let i=0;i<n;i++){const c=V.map(x=>x[i]).filter(Boolean),s=[...new Set(c)];o.push(s.includes("<")||s.length>1&&s.every(z=>F.test(z))?"<":s.sort((a,b)=>c.filter(z=>z===b).length-c.filter(z=>z===a).length)[0])}
+  for(const x of V)for(let i=1;i<n;i++)if(x[i]==="C"&&x[i-1]==="C")o[i]=o[i-1]="<";
+  let r=o.join("").replace(/^<+|<+$/g,"");if(!r.includes("<<")){const k=[...r.matchAll(/([A-Z])<([A-Z])/g)].filter(q=>F.test(q[1])!==F.test(q[2]));if(k.length!==1)return"";const q=k[0],i=q.index;r=F.test(q[2])?r.slice(0,i+1)+"<<"+r.slice(i+3):r.slice(0,i)+"<<"+r.slice(i+2)}
+  const p=r.match(/^([A-Z<]+?)<<+([A-Z<]+)$/);if(!p)return"";const all=viz.join(" "),fix=w=>{if(w.length<3)return w;const e=all.match(new RegExp("(?:^|[ <])("+w+"[CKLSR]{1,2})(?=[ <]|$)"));if(e&&r.endsWith(w))return e[1];if(all.includes(w))return w;const at=r.indexOf(w),v=V.map(x=>x.slice(at,at+w.length)).find(x=>/^[A-Z]+$/.test(x)&&x.length===w.length&&lev(x,w)<=1&&all.includes(x));return v||w},W=s=>s.split(/<+/).filter(Boolean).map(fix).join(" ");return(W(p[2])+" "+W(p[1])).trim()}
 
 /* ---- papers of each country: what is used there, the official place to look, and the form of the number. Looked up in December 2026.
    A country that has no such paper here simply shows none. ---- */
@@ -1278,7 +1295,7 @@ function passView(){
     on("pu",()=>teamSave([{r}]))};
   on("pc",res);inp.onkeydown=e=>{if(e.key==="Enter")res()};
   const read=async e=>{const F0=[...e.target.files];e.target.value="";const F=(await spread(F0)).filter(f=>/^image\/|pdf$/.test(f.type)||/\.(jpe?g|png|webp|heic|heif|bmp|pdf)$/i.test(f.name)).sort((a,b)=>pathOf(a).localeCompare(pathOf(b),undefined,{numeric:true}));if(!F.length)return toast(t("im_bad"));await loadTeam();pq="";pgone=null;let i=0,all=0;const got=[],say=()=>{if($("pl1"))$("pl1").innerHTML=`<div class="box" role="status"><b>${t("ps_read")}</b> <bdi>${i} / ${all}</bdi><div class="prog" style="margin-top:.6rem"><i></i></div></div>`};all=F.length;say();
-    const one=async(c,n,k,p)=>{const{l,qr}=await readPage(c,1);got.push({l,qr,n,k,p,c:await picture(c,1600)});i++;say()};
+    const one=async(c,n,k,p)=>{const{l,qr}=await readPage(c,1);if(l.length===1&&!l[0].name)l[0].name=await nameOf(c,l[0]);got.push({l,qr,n,k,p,c:await picture(c,1600)});i++;say()};
     await side(F,async(f,k)=>{try{if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){const[,d]=await openPdf(f),N=Math.min(d.numPages,150);all+=N-1;say();const run=new Set();for(let n=1;n<=N;n++){const c=(await draw(await d.getPage(n),2400))[0],j=one(c,f.name+", "+n,k,n).catch(()=>{}).finally(()=>run.delete(j));run.add(j);if(run.size>=OCRN)await Promise.race(run)}await Promise.all(run);d.destroy()}
       else await one(await picture(f,2600),f.name,k,1)}catch(z){PR.push({r:null,f:f.name})}},2);
     got.sort((a,b)=>a.k-b.k||a.p-b.p);const from=PR.length;for(const g of got){const{l,qr,n,c:pic}=g;if(l.length)l.forEach((r,j)=>{const old=PR.find(q=>q.r&&q.r.num===r.num&&(q.r.kind||"pass")===(r.kind||"pass")&&r.num&&q.r.exp===r.exp&&q.r.ok===r.ok);if(old){(old.x=old.x||[]).push(pic);return}PR.push({r,c:pic,f:n,qr:j?[]:qr,k:g.k})});else PR.push({r:null,c:pic,f:n,qr,k:g.k})}
@@ -1321,25 +1338,30 @@ async function side(L,f,n=OCRN){let i=0;await Promise.all(Array.from({length:Mat
 const crop=(c,top,W)=>{const s=W/c.width,x=document.createElement("canvas");x.width=W;x.height=Math.max(1,Math.round(c.height*(1-top)*s));const g=x.getContext("2d");g.filter="grayscale(1) contrast(1.4)";g.drawImage(c,0,c.height*top,c.width,c.height*(1-top),0,0,x.width,x.height);return x};
 /* letters and screenshots are mostly white; a passport or a visa lying on its side is not */
 const whiteOf=c=>{const k=crop(c,0,120),d=k.getContext("2d").getImageData(0,0,k.width,k.height).data;let n=0;for(let i=0;i<d.length;i+=4)if(d[i]>232)n++;return n/(d.length/4)};
+/* a passport photographed on white paper: only the part that is not white is judged */
+const inkWhite=c=>{const W=120,H=Math.max(20,Math.round(c.height*W/c.width)),k=document.createElement("canvas");k.width=W;k.height=H;const g=k.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,W,H);const d=g.getImageData(0,0,W,H).data,v=(x,y)=>{const i=(y*W+x)*4;return .3*d[i]+.59*d[i+1]+.11*d[i+2]},R=[],C=[];for(let y=0;y<H;y++){let n=0;for(let x=0;x<W;x++)n+=v(x,y)<=225;if(n>W*.12)R.push(y)}for(let x=0;x<W;x++){let n=0;for(let y=0;y<H;y++)n+=v(x,y)<=225;if(n>H*.12)C.push(x)}if(!R.length||!C.length)return 1;const h=R.at(-1)-R[0]+1,w=C.at(-1)-C[0]+1;if(w<45||h<40)return 1;let o=0;for(let y=R[0];y<=R.at(-1);y++)for(let x=C[0];x<=C.at(-1);x++)o+=v(x,y)>249;return o/(w*h)};
 const turned=(c,q)=>{const k=document.createElement("canvas"),z=q%2;k.width=z?c.height:c.width;k.height=z?c.width:c.height;const g=k.getContext("2d");g.translate(k.width/2,k.height/2);g.rotate(q*Math.PI/2);g.drawImage(c,-c.width/2,-c.height/2);return k};
 /* black letters on a patterned page: every point is held against its own surroundings */
 function plainInk(c,top,W,R=14,k=.8){const x=crop(c,top,W),g=x.getContext("2d"),w=x.width,h=x.height,im=g.getImageData(0,0,w,h),d=im.data,I=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let a=0;for(let i=0;i<w;i++){a+=d[(y*w+i)*4];I[(y+1)*(w+1)+i+1]=I[y*(w+1)+i+1]+a}}
   for(let y=0;y<h;y++)for(let i=0;i<w;i++){const x0=Math.max(0,i-R),x1=Math.min(w,i+R+1),y0=Math.max(0,y-R),y1=Math.min(h,y+R+1),m=(I[y1*(w+1)+x1]-I[y0*(w+1)+x1]-I[y1*(w+1)+x0]+I[y0*(w+1)+x0])/((x1-x0)*(y1-y0)),p=(y*w+i)*4,v=d[p]<m*k?0:255;d[p]=d[p+1]=d[p+2]=v}g.putImageData(im,0,0);return x}
 /* the code lines stand low on nearly every page, so that part is read first; the rest only when nothing was found there */
+/* the name of a passport whose first line was not clear: read again, only when no other page gave the name */
+async function nameOf(c,r){if(!(r.kind==="pass"&&r.sc===4&&!r.name))return r.name||"";try{return await lend(async w=>{const k=r.turn?turned(c,r.turn):c,tx=[];for(const[a,W]of[[.55,1600],[0,1500],[.68,2000]])tx.push((await w.recognize(crop(k,a,W))).data.text);return nameVote(tx,r.nat)})}catch(e){return""}}
+async function named(L){await side(L.filter(o=>o.pg&&(!o.name||o.name===o.pn)),async o=>{o.name=await nameOf(o.pg[0],o.pg[1])||o.name});L.forEach(o=>delete o.pg);return L}
 async function codeLines(w,c){const see=async(k,top,W)=>(await w.recognize(crop(k,top,W))).data.text,best=(a,b)=>{const o=[...a];for(const r of b){const i=o.findIndex(q=>q.num===r.num&&q.kind===r.kind);if(i<0){if(!o.some(q=>q.sc===4&&q.dob===r.dob&&q.kind===r.kind))o.push(r)}else if(r.ok&&!o[i].ok||r.sc>o[i].sc)o[i]={...r,name:r.name||o[i].name}}return o};
   let l=allMrz(await see(c,.55,1600));if(l.length&&l.every(r=>r.sc===4))return l;const text=await see(c,0,1500);l=best(l,allMrz(text));if(l.some(r=>r.sc===4))return l.filter(r=>r.sc===4||!l.some(q=>q.sc===4&&q.dob===r.dob));
-  if(l.length){l=best(l,allMrz(await see(c,.68,2000)));return l}if(text.replace(/\s/g,"").length<60||whiteOf(c)>.6)return l;for(const[a,b]of[[.72,2000],[.4,1700]]){const m=allMrz((await w.recognize(plainInk(c,a,b))).data.text);if(m.some(r=>r.sc===4))return m;l=best(l,m)}if(l.length)return l;
-  for(const q of[1,3,2]){const m=allMrz(await see(turned(c,q),.5,1300));if(m.length)return m}return l}
+  if(l.length){l=best(l,allMrz(await see(c,.68,2000)));return l}if(text.replace(/\s/g,"").length<(whiteOf(c)>.6?20:60)||whiteOf(c)>.6&&inkWhite(c)>.15)return l;for(const[a,b]of[[.72,2000],[.4,1700]]){const m=allMrz((await w.recognize(plainInk(c,a,b))).data.text);if(m.some(r=>r.sc===4))return m;l=best(l,m)}if(l.length)return l;
+  for(const q of[1,3,2]){const m=allMrz(await see(turned(c,q),.5,1300));if(m.length){m.forEach(r=>r.turn=q);return m}}return l}
 async function readDates(w,c){await w.setParameters({tessedit_char_whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/-.: ",tessedit_pageseg_mode:"11"});try{const k=document.createElement("canvas"),W=Math.min(1700,Math.max(1400,c.width));k.width=W;k.height=Math.round(c.height*W/c.width);const g=k.getContext("2d");g.filter="grayscale(1) contrast(1.3)";g.drawImage(c,0,0,W,k.height);return printedDates((await w.recognize(k)).data.text)}finally{await w.setParameters(MZ)}}
 /* everything on one page: code lines, QR codes, and whether they tell the same story */
 async function readPage(c,dates){const qr=await readQr(c),e=qr.map(qrData).find(Boolean);let l=[];try{l=await lend(async w=>{let m=await codeLines(w,c);if(dates&&m.length===1)try{m=[holdDates(m[0],await readDates(w,c))]}catch(z){}return m})}catch(z){}
-  if(e){const r=l.find(r=>r.num===e.num);if(r){r.name=e.name;if(r.dob&&e.dob&&r.dob!==e.dob||r.nat&&e.nat&&r.nat!==e.nat){r.ok=false;r.bad=1}}else if(l.length===1&&l[0].sc===4){l[0].ok=false;l[0].bad=1}else l=[{kind:"visa",stay:1,num:e.num,name:e.name,nat:e.nat,country:e.country,dob:e.dob,exp:"",sc:3,ok:true,qonly:1}]}
+  if(e){const r=l.find(r=>r.num===e.num);if(r){r.name=e.name;if(r.stay&&r.sc===4&&!r.exp&&r.dob===e.dob)r.ok=true;if(r.dob&&e.dob&&r.dob!==e.dob||r.nat&&e.nat&&r.nat!==e.nat){r.ok=false;r.bad=1}}else if(l.length===1&&l[0].sc===4){l[0].ok=false;l[0].bad=1}else l=[{kind:"visa",stay:1,num:e.num,name:e.name,nat:e.nat,country:e.country,dob:e.dob,exp:"",sc:3,ok:true,qonly:1}]}
   if(l.some(r=>r.ok))l=l.filter(r=>r.ok||!l.some(q=>q.ok&&(q.dob&&q.dob===r.dob||q.exp&&q.exp===r.exp)));
   return{l,qr}}
 /* pages of one file: every number is a person, and pages without a number go with the person they stand beside */
-const fitOne=L=>{for(const z of L)if(!z.ok){const y=L.find(q=>q.ok&&q.num!==z.num&&q.dob&&q.dob===z.dob&&[q.exp,q.pexp].filter(Boolean).some(d=>d===z.exp||d===z.pexp));if(y)Object.assign(z,{num:y.num,ok:null})}return L};
+const fitOne=L=>{for(const z of L)if(!z.ok){const y=L.find(q=>q.ok&&q.num!==z.num&&q.dob&&q.dob===z.dob&&[q.exp,q.pexp].filter(Boolean).some(d=>d===z.exp||d===z.pexp));if(y)Object.assign(z,{num:y.num,ok:null});else{const v=L.find(q=>q!==z&&q.sc===4&&!(z.sc===4)&&q.num!==z.num&&q.dob&&q.dob===z.dob&&[q.exp,q.pexp].filter(Boolean).some(d=>d===z.exp||d===z.pexp)&&lev(q.num,z.num)<=1);if(v)z.num=v.num}}return L};
 function gatherPages(P){fitOne(P.flatMap(p=>p.l));const by=new Map();let cur=null;const wait=[];for(const p of P){const r=p.l[0];if(!r){if(cur)cur.docs.push(p.c);else wait.push(p.c);continue}for(const z of p.l){let o=by.get(z.num);if(!o){o={name:"",pn:z.num,nat:"",dob:"",pexp:"",vexp:"",cards:{},docs:[],known:4,ok:false,rk:0};by.set(z.num,o)}
-      const rk=z.name?p.text||p.qr.some(qrData)?3:z.stay?2:1:0;if(rk>o.rk){o.name=z.name;o.rk=rk}o.nat=o.nat||(z.country?names(z.country):z.nat);if(z.dob&&(!o.dob||z.ok&&!o.ok))o.dob=z.dob;if(!z.kind||z.kind==="pass")o.pexp=z.exp||o.pexp;else{o.vexp=z.exp>o.vexp?z.exp:o.vexp;o.pexp=o.pexp||z.pexp||""}o.ok=o.ok||z.ok!==false;o.bad=o.bad||z.bad;if(z===r&&wait.length&&by.size===1)o.docs.push(...wait.splice(0));if(p.c&&(z===r||p.l.length>1)&&!o.docs.includes(p.c))o.docs.push(p.c);cur=o}}
+      if(!z.name&&z.kind==='pass'&&z.sc===4&&p.c)o.pg=o.pg||[p.c,z];const rk=z.name?p.text||p.qr.some(qrData)?3:z.stay?2:1:0;if(rk>o.rk){o.name=z.name;o.rk=rk}o.nat=o.nat||(z.country?names(z.country):z.nat);if(z.dob&&(!o.dob||z.ok&&!o.ok))o.dob=z.dob;if(!z.kind||z.kind==="pass")o.pexp=z.exp||o.pexp;else{o.vexp=z.exp>o.vexp?z.exp:o.vexp;o.pexp=o.pexp||z.pexp||""}o.ok=o.ok||z.ok!==false;o.bad=o.bad||z.bad;if(z===r&&wait.length&&by.size===1)o.docs.push(...wait.splice(0));if(p.c&&(z===r||p.l.length>1)&&!o.docs.includes(p.c))o.docs.push(p.c);cur=o}}
   const L=[...by.values()];L.forEach(o=>{o.ok=o.ok&&!o.bad;o.name=o.name||o.pn;o.docs=o.docs.slice(0,DOCMAX)});return{L,left:L.length?0:wait.length}}
 /* one person found in several places of the same choice */
 function onePerson(L){const by=new Map(),out=[];for(const o of L){const k=pnOf(o.pn),b=k&&by.get(k);if(!b){if(k)by.set(k,o);out.push(o);continue}for(const f in o)if(!["cards","docs","name","ok","rk","known","pn"].includes(f)&&o[f]&&!b[f])b[f]=o[f];if((o.rk??3)>(b.rk??3)||b.name===b.pn){b.name=o.name;b.rk=o.rk??3}Object.assign(b.cards,o.cards);b.docs=[...b.docs,...o.docs].slice(0,DOCMAX);if(o.vexp>(b.vexp||""))b.vexp=o.vexp;if(b.ok===false&&!b.bad&&o.ok!==false)b.ok=true}return out}
@@ -1417,7 +1439,7 @@ async function flLock(pub,o){const e=await crypto.subtle.generateKey(EC,true,["d
 async function flOpen(u){const k=await crypto.subtle.importKey("jwk",D.fl.priv,EC,false,["deriveBits"]),p=await crypto.subtle.importKey("raw",u.slice(0,65),EC,false,[]);return UJ(await gz(await DEC(await flAes(k,p),u.slice(65))))}
 /* only the known fields, short and plain, are taken from an answer */
 const FT={name:80,pn:20,nat:40,dob:10,pexp:10,vexp:10,phone:24,bank:60,acct:40,holder:80};
-const flClean=async o=>{const p={cards:{},docs:[],m:{}};for(const k in FT)p[k]=String(o&&o[k]||"").replace(/[\u0000-\u001f<>]/g," ").trim().slice(0,FT[k]);for(const k of["dob","pexp","vexp"])if(!/^\d{4}-\d\d-\d\d$/.test(p[k]))p[k]="";p.pn=p.pn.toUpperCase();if(o&&CC.includes(o.nc))p.nat=names(o.nc);const pic=async s=>{if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s||""))return null;try{const b=new Blob([raw64(s)],{type:"image/jpeg"});await createImageBitmap(b);return b}catch(e){return null}};p.img=await pic(o&&o.ph)||undefined;for(const s of(o&&Array.isArray(o.docs)?o.docs:[]).slice(0,6)){const b=await pic(s);if(b)p.docs.push(await picture(b))}return p};
+const flClean=async o=>{const p={cards:{},docs:[],m:{}};for(const k in FT)p[k]=String(o&&o[k]||"").replace(/[\u0000-\u001f<>]/g," ").trim().slice(0,FT[k]);for(const k of["dob","pexp","vexp"])if(!/^\d{4}-\d\d-\d\d$/.test(p[k]))p[k]="";p.pn=p.pn.toUpperCase();if(o&&CC.includes(o.nc))p.nat=names(o.nc);const pic=async s=>{if(!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s||""))return null;try{const b=new Blob([raw64(s)],{type:"image/jpeg"});await createImageBitmap(b);return b}catch(e){return null}};p.img=await pic(o&&o.ph)||undefined;for(const s of(o&&Array.isArray(o.docs)?o.docs:[]).slice(0,8)){const b=await pic(s);if(b)p.docs.push(await picture(b))}return p};
 const flUrl=()=>`https://crewmundo.github.io/?fill=${D.fl.box}&l=${S.lang}#${D.fl.pub}.${b64u(new TextEncoder().encode((D.comp||"").slice(0,60)))}.${(D.flp||"").replace(/\D/g,"")}`;
 /* ---- the employer ---- */
 async function flLook(loud){if(!D||!D.fl||flBusy)return;if(!loud&&Date.now()-flAt<40000)return;flBusy=true;flAt=Date.now();try{await cloudApi();const n=FLN.length;FLN=await CA.drops(D.fl.box);if(S.tab==="team"&&(loud||FLN.length!==n)&&["list","fill"].includes(tv.v)&&!$("dlg").open&&!pick&&!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||"")){const y=scrollY;team();scrollTo(0,y)}if(loud&&!FLN.length)toast(t("fl_no"))}catch(e){console.warn("box",e&&e.code||e);if(loud)toast(t(e&&e.code==="permission-denied"?"fl_no":"p_err"))}flBusy=false}
@@ -1436,23 +1458,28 @@ async function fillView(){await flKey();const show=()=>{const m=`${t("fl_msg")}\
 async function flAns(h){history.replaceState(null,"","./");if(!await loadTeam()){go("team");return}if(!D.fl){go("team");return toast(t("fl_key"))}try{const p=await flClean(await flOpen(u8u(h)));go("team");await confirmPeople([p],[])}catch(e){go("team");toast(t("fl_key"))}}
 /* ---- the worker ---- */
 function fillStart(){const q=new URLSearchParams(location.search),h=location.hash.slice(1);if(q.has("ans")){flAns(h);return true}if(!q.has("fill"))return false;const[pub,c,ph]=h.split("."),ql=q.get("l");let comp="";try{comp=new TextDecoder().decode(u8u(c||"")).replace(/[\u0000-\u001f<>]/g," ").slice(0,60)}catch(e){}
-  if(!localStorage.getItem(KEY)&&!(navigator.languages||[]).some(x=>L.includes(x.slice(0,2))&&x.slice(0,2)!=="en")&&L.includes(ql))S.lang=ql;
+  if(!localStorage.getItem(KEY)){const b=(navigator.languages||[]).map(x=>x.slice(0,2)).find(x=>x!=="en"&&L.includes(x));S.lang=b||(L.includes(ql)?ql:"en")}
   FILL={box:q.get("fill"),pub,comp,ph:(ph||"").replace(/\D/g,""),bad:!/^[a-f0-9]{40}$/.test(q.get("fill"))||!/^[\w-]{80,95}$/.test(pub||"")};frame();return true}
+/* one PDF with the passport and the other papers fills everything at once */
+const isPdf=f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name);
+async function flPdf(f){const r=await readPdf(f),P=onePerson(r.people),p=P.length===1&&!r.tables.length?P[0]:null;if(P.length>1||r.tables.length){fillPage();$("fpn").textContent=t("fl_mp");$("fpn").className="box r";return}
+  if(p){for(const k of["name","pn","nat","dob","pexp","vexp"])if(p[k]&&!(k==="name"&&p.name===p.pn))FV[k]=p[k];if(p.img)try{FF.ph=await shrink(p.img,300,375)}catch(z){}}
+  const pg=await pdfPages(f,8);FF.pass=pg[0];FF.docs=pg.slice(1);fillPage();const ok=p&&p.pn&&p.dob;$("fpn").textContent=t(ok?"fl_rd":"fl_nr");$("fpn").className=ok?"box g":"box a"}
 function fillPage(){document.body.dataset.tab="fill";const m=$("main");if(FILL.bad){m.innerHTML=`<section class="stack"><p class="box r">${t("fl_bad")}</p></section>`;return}
   if(FILL.done){m.innerHTML=`<section class="stack"><p class="box g"><b>${t(FILL.done)}</b></p><button class="btn" id="fag">${t("fl_an")}</button></section>`;$("fag").onclick=()=>{FILL.done="";FV={};FF={docs:[]};frame()};return}
   const F=(k,l,a="")=>`<label>${t(l)}<input data-f="${k}" value="${esc(FV[k]||"")}" ${a}></label>`,cam=CAM;
   m.innerHTML=`<section class="stack"><div><h2>${t("fl_wh")}${FILL.comp?`: <bdi>${esc(FILL.comp)}</bdi>`:""}</h2><p class="muted">${t("fl_ws")}</p></div>
   <datalist id="ln">${CC.map(c=>`<option value="${esc(names(c))}">`).join("")}</datalist>
-  <label class="btn k pic2 big">${cam}<span id="fpt">${t(FF.pass?"fl_pd":"fl_pp")}</span><input type="file" id="fp" accept="image/*"></label><p class="muted" id="fpn" role="status">${t("fl_p2")}</p>
+  <label class="btn k pic2 big">${cam}<span id="fpt">${t(FF.pass?"fl_pd":"fl_pp")}</span><input type="file" id="fp" accept="image/*,application/pdf,.pdf"></label><p class="muted" id="fpn" role="status">${t("fl_p2")}</p>
   <form class="stack" id="ff" novalidate><div class="who"><label class="pick">${FF.ph?`<img class="pic" src="${FF.ph}" alt="">`:`<span class="pic" aria-hidden="true">+</span>`}<span>${t("fl_ph")}</span><input type="file" id="fh" accept="image/*"></label><div class="stack">${F("name","w_name",'maxlength="80" autocomplete="name"')}${F("phone","w_phone",'type="tel" maxlength="24" autocomplete="tel" dir="ltr"')}</div></div>
   ${F("pn","w_pass",'maxlength="20" autocapitalize="characters" autocomplete="off" dir="ltr"')}<div class="g2">${F("nat","w_nat",'maxlength="40" list="ln"')}${F("dob","w_dob",'type="date"')}${F("pexp","w_pexp",'type="date"')}${F("vexp","w_vexp",'type="date"')}</div>
   <div class="sheet pad stack"><h2>${t("bank")}</h2>${F("bank","bank",'maxlength="60"')}${F("acct","acct",'maxlength="40" autocomplete="off" dir="ltr"')}${F("holder","holder",'maxlength="80" autocomplete="off"')}</div>
-  <label class="btn pic2">${cam}<span id="fdt">${t("fl_vi")}${FF.docs.length?`: ${FF.docs.length}`:""}</span><input type="file" id="fd" multiple accept="image/*"></label>
+  <label class="btn pic2">${cam}<span id="fdt">${t("fl_vi")}${FF.docs.length?`: ${FF.docs.length}`:""}</span><input type="file" id="fd" multiple accept="image/*,application/pdf,.pdf"></label>
   <p class="box r" id="fe" role="alert" hidden></p><button class="btn k big" id="fs">${t("fl_go")}</button></form></section>`;
   m.querySelectorAll("[data-f]").forEach(i=>i.oninput=()=>{FV[i.dataset.f]=i.value});
-  on("fp",async e=>{const f=e.target.files[0];if(!f)return;$("fpt").textContent=t("im_work");try{const c=await picture(f);FF.pass=c;let r=null;try{r=(await readPage(c)).l.find(z=>z.num)}catch(z){}if(r){const v={name:r.name,pn:r.num,nat:r.country?names(r.country):r.nat,dob:r.dob,[r.kind==="visa"?"vexp":"pexp"]:r.exp};for(const k in v)if(v[k])FV[k]=v[k]}fillPage();$("fpn").textContent=t(r?"fl_rd":"fl_nr");$("fpn").className=r?"box g":"box a"}catch(z){toast(t("badfile"));$("fpt").textContent=t("fl_pp")}},"onchange");
+  on("fp",async e=>{const f=e.target.files[0];if(!f)return;$("fpt").textContent=t("im_work");try{if(isPdf(f))return await flPdf(f);const c=await picture(f);FF.pass=c;let r=null;try{r=(await readPage(c)).l.find(z=>z.num);if(r&&!r.name)r.name=await nameOf(c,r)}catch(z){}if(r){const v={name:r.name,pn:r.num,nat:r.country?names(r.country):r.nat,dob:r.dob,[r.kind==="visa"?"vexp":"pexp"]:r.exp};for(const k in v)if(v[k])FV[k]=v[k]}fillPage();$("fpn").textContent=t(r?"fl_rd":"fl_nr");$("fpn").className=r?"box g":"box a"}catch(z){toast(t("badfile"));$("fpt").textContent=t("fl_pp")}},"onchange");
   on("fh",async e=>{try{FF.ph=await shrink(e.target.files[0],300,375);fillPage()}catch(z){toast(t("badfile"))}},"onchange");
-  on("fd",async e=>{for(const f of e.target.files)if(FF.docs.length<4)try{FF.docs.push(await picture(f))}catch(z){toast(t("badfile"))}fillPage()},"onchange");
+  on("fd",async e=>{for(const f of e.target.files)if(FF.docs.length<7)try{FF.docs.push(...isPdf(f)?await pdfPages(f,7-FF.docs.length):[await picture(f)])}catch(z){toast(t("badfile"))}fillPage()},"onchange");
   $("ff").onsubmit=async e=>{e.preventDefault();const bad=(k,i)=>{$("fe").textContent=k;$("fe").hidden=false;if(i)m.querySelector(`[data-f=${i}]`).focus()};if(!(FV.name||"").trim())return bad(t("w_name"),"name");if(!(FV.pn||"").trim()&&!(FV.phone||"").trim())return bad(t("w_pass"),"pn");
     const b=$("fs");b.disabled=true;b.textContent=t("im_work");$("fe").hidden=true;const o={};for(const k in FT)if(FV[k])o[k]=FV[k];o.nc=ccBy(FV.nat);
     try{const C=[FF.pass,...FF.docs].filter(Boolean),fit=()=>{for(let s=1500,q=.75;;s*=.86,q=Math.max(.5,q-.05)){const l=C.map(c=>{const k=Math.min(1,s/Math.max(c.width,c.height)),z=document.createElement("canvas");z.width=c.width*k;z.height=c.height*k;const g=z.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(c,0,0,z.width,z.height);return z.toDataURL("image/jpeg",q)});if(l.reduce((a,x)=>a+x.length,(FF.ph||"").length)<860000||s<500)return l}};
@@ -1830,10 +1857,17 @@ async function readPdf(f){
       if(len<25){p.scan=1;scan.push(p);const j=readPage(c).then(x=>Object.assign(p,x)).catch(()=>{p.l=[];p.qr=[]}).finally(()=>run.delete(j));run.add(j);if(run.size>=OCRN)await Promise.race(run);continue}
       for(const g of im){const w=g.x1-g.x0,h=g.y1-g.y0;if(w<24||h<24||w>v.width*.95)continue;const k=document.createElement("canvas");k.width=Math.max(1,w*s);k.height=Math.max(1,h*s);const[vx0,vy0,vx1,vy1]=pg.getViewport({scale:s}).convertToViewportRectangle([g.x0,g.y0,g.x1,g.y1]);k.getContext("2d").drawImage(c,Math.min(vx0,vx1),Math.min(vy0,vy1),w*s,h*s,0,0,k.width,k.height);p.im.push({c:k,y:(g.y0+g.y1)/2,top:g.y1,photo:portrait(w,h)})}}}
   await Promise.all(run);d.destroy();if(scan.length){const g=gatherPages(scan);ppl.push(...g.L);left+=g.left}
-  const tb=pdfTable(pages);if(tb)return{tables:[tb],people:ppl,left};
-  for(const p of pages){if(p.scan)continue;const tk=p.lines.map(l=>({y:l.y+l.h,cells:l.cells.map(c=>c.s)})).concat(p.im.map(i=>({y:i.top,img:i.c,photo:i.photo}))).sort((a,b)=>b.y-a.y),got=people(tk);
+  let tb=pdfTable(pages);
+  /* a letter in the file that names the same person in a small table is not a second person */
+  if(tb)tb.rows=noProse(tb.rows);
+  if(tb&&ppl.length===1)try{const rows=unstack(oneHead(tb.rows.map(r=>[...r]))),T=gather(rows,layout(rows),month)||[],o=ppl[0];T.splice(0,T.length,...T.filter((x,i)=>pnOf(x.pn)||!i));if(T.length===1&&(pnOf(T[0].pn)===pnOf(o.pn)||pnOf(T[0].pn)&&lev(pnOf(T[0].pn),pnOf(o.pn))<=1)){const n=T[0].name;if(n&&(!o.name||o.name===o.pn||(near(n,o.name)||alike(n,o.name))&&n.length>o.name.length))o.name=n;o.job=o.job||T[0].job;tb=null}}catch(e){}
+  await named(ppl);
+  if(tb)return{tables:[tb],people:ppl,left};
+  for(const p of pages){if(p.scan||ppl.length===1&&scan.length&&p.lines.some(l=>l.cells.some(c=>pnOf(c.s).includes(pnOf(ppl[0].pn)))))continue;const tk=p.lines.map(l=>({y:l.y+l.h,cells:l.cells.map(c=>c.s)})).concat(p.im.map(i=>({y:i.top,img:i.c,photo:i.photo}))).sort((a,b)=>b.y-a.y),got=people(tk);
     if(got.length===1){if(!p.c&&got[0].docs.length<DOCMAX)p.keep=1;ppl.push(got[0])}else ppl.push(...got);if(!got.length&&p.lines.length&&!pages.some(q=>q.keep))left++}
   return{tables:[],people:ppl,left}}
+/* the sentences and the signature under a list are not more people */
+function noProse(R){const pc=R[0].findIndex(c=>guess(c)==="pn"),nc=R[0].findIndex(c=>guess(c)==="name"),pn=s=>/^[A-Z]{0,3}\d{5,12}[A-Z]?$/.test(pnOf(s));if(pc<0||nc<0||!R.slice(1).some(r=>pn(r[pc])))return R;return R.filter((r,i)=>!i||pn(r[pc])||!(String(r[pc]).length>20||/_{3}|:|\.$/.test(r[nc])||String(r[nc]).split(/\s+/).filter(w=>/^[a-z]/.test(w)).length>2))}
 function pdfTable(pages){let H=null;
   for(const p of pages){for(let i=0;i<p.lines.length;i++){const g=p.lines[i].cells.map(c=>guess(c.s));if(g.includes("name")&&new Set(g.filter(Boolean)).size>=2&&!p.lines[i].cells.some(c=>/[:：]/.test(c.s))){H={p,i};break}}if(H)break}if(!H)return null;
   const cols=H.p.lines[H.i].cells.map(c=>({...c}));for(const j of[H.i-1,H.i+1]){const l=H.p.lines[j];if(!l)continue;const n=l.cells.filter(c=>dayOf(c.s));if(n.length>=5)for(const c of n)if(!cols.some(k=>k.x0<c.x1&&k.x1>c.x0))cols.push({...c,dd:j})}
@@ -1873,12 +1907,12 @@ async function importFiles(list){
   await side(list.filter(isPic),async f=>{try{const c=await picture(f),h=hintOf(f);pics.set(f,h&&portrait(c.width,c.height)?{c,h,face:1}:{c,h,...await readPage(await picture(f,2600))})}catch(e){}busy(++i,n)});
   for(const f of list){if(!isPic(f))busy(++i,n);
     const n0=ppl.length;try{
-      if(isPic(f)){const x=pics.get(f);if(!x){left.push(f.name);continue}if(x.face){ppl.push({...x.h,img:f,cards:{},docs:[]});continue}const g=gatherPages([x]).L;if(g.length)ppl.push(...g);else if(x.h)ppl.push({...x.h,cards:{},docs:[x.c]});else left.push(f.name);continue}
+      if(isPic(f)){const x=pics.get(f);if(!x){left.push(f.name);continue}if(x.face){ppl.push({...x.h,img:f,cards:{},docs:[]});continue}const g=await named(gatherPages([x]).L);if(g.length)ppl.push(...g);else if(x.h)ppl.push({...x.h,cards:{},docs:[x.c]});else left.push(f.name);continue}
       let r;if(/\.pdf$/i.test(f.name)||f.type==="application/pdf"){r=await readPdf(f);if(r.people.length===1&&!r.people[0].docs.length)r.people[0].docs=await pdfPages(f,DOCMAX)}
       else if(/\.docx$/i.test(f.name)){r=await readDocx(await unzip(await f.arrayBuffer()));if(r.tables.length)r.people=[];
         /* a letter or a form about one or two people, with their papers as pictures: everything goes to them, nothing to be asked */
         const T=r.tables.map(x=>{x.rows=unstack(oneHead(x.rows));const l=layout(x.rows);return gather(x.rows,l,month)||[]}).flat();if(T.length<=2&&(T.length||r.people.length)&&r.pics.length){const P=[],big=[];for(const b of r.pics.slice(0,30))try{const c=await picture(b,2400);if(Math.min(c.width,c.height)>=260)big.push(c)}catch(e){}
-          await side(big,async(c,k)=>{P[k]={...(await readPage(c)),c}});const g=gatherPages(P.filter(Boolean)).L,own=[...T.map(o=>({...o,m:{},docs:[],known:4})),...r.people];r.tables=[];r.people=onePerson([...g,...own]);if(r.people.length===1){const o=r.people[0];o.docs=P.filter(Boolean).map(p=>p.c).slice(0,DOCMAX);const f1=big.find(c=>portrait(c.width,c.height)&&!P.some(p=>p&&p.c===c&&p.l.length));if(f1&&!o.img)o.img=await new Promise(z=>f1.toBlob(z,"image/jpeg",.9))}}}
+          await side(big,async(c,k)=>{P[k]={...(await readPage(c)),c}});const g=await named(gatherPages(P.filter(Boolean)).L),own=[...T.map(o=>({...o,m:{},docs:[],known:4})),...r.people];r.tables=[];r.people=onePerson([...g,...own]);if(r.people.length===1){const o=r.people[0];o.docs=P.filter(Boolean).map(p=>p.c).slice(0,DOCMAX);const f1=big.find(c=>portrait(c.width,c.height)&&!P.some(p=>p&&p.c===c&&p.l.length));if(f1&&!o.img)o.img=await new Promise(z=>f1.toBlob(z,"image/jpeg",.9))}}}
       else r={tables:(await readTables(f)).filter(x=>x.rows.some(q=>q.some(c=>c!==""))),people:[]};
       if(!r.tables.length&&!r.people.length&&r.left){const h=hintOf(f);if(h){ppl.push({...h,cards:{},docs:await pdfPages(f,DOCMAX)});continue}}
       if(!r.tables.length&&!r.people.length){left.push(f.name);continue}
@@ -2157,12 +2191,22 @@ async function renew(){try{if(!D&&!shut){const x=await kv("readonly");if(x&&x.bo
   $("ha").innerHTML=`<div class="sheet"><div class="hd"><h2>${t("docs_w")}: ${l.length}</h2></div>${l.slice(0,3).map(w=>`<button class="man" data-w="${w.id}">${face(w)}<span class="i"><b><bdi>${esc(w.name)}</bdi></b></span><span></span><span class="ch">${chips(w)}</span></button>`).join("")}</div>`;
   $("ha").querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{tv={v:"w",id:+b.dataset.w};go("team")})}
 
+/* ---- the welcome, written and spoken. It speaks when a language is chosen or the button is pressed, never by itself.
+   Six languages are recorded; the others use the voice of the device when it has one. ---- */
+const WREC=["en","ur","hi","es","fr","pt"];let wau=null;
+const wVoice=()=>window.speechSynthesis?speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().replace("_","-").split("-")[0]===S.lang):null;
+function welShow(){$("wl").textContent=t("wel");$("wb").querySelector("span").textContent=t("wel_b");$("wb").hidden=!WREC.includes(S.lang)&&!wVoice()}
+function welHush(){if(wau){wau.pause();wau=null}if(window.speechSynthesis)speechSynthesis.cancel()}
+function welSay(){welHush();const dev=()=>{const v=wVoice();if(!v)return;const u=new SpeechSynthesisUtterance(t("wel")+". "+t("wel_l"));u.voice=v;u.lang=v.lang;speechSynthesis.speak(u)};
+  if(!WREC.includes(S.lang))return dev();const a=wau=new Audio(`welcome-${S.lang}.mp3`);a.play().catch(()=>{if(wau===a)dev()})}
+if(window.speechSynthesis&&speechSynthesis.addEventListener)speechSynthesis.addEventListener("voiceschanged",()=>{if($("wb"))welShow()});
+
 const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const KEY="gawork1";let S={v:1,lang:"",tab:"home",country:"",type:"m",basic:"",allow:"",cur:"",name:"",rates:null,days:[],paid:{},run:0};
 try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===1)S={...S,...o}}catch(e){}
 let canSave=true;
 function put(quiet){if(quiet!==true)changed();try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){canSave=false}if(!canSave)toast(t("nosave"));return canSave}
-if(!L.includes(S.lang)){const q=new URLSearchParams(location.search).get("lang"),b=(navigator.languages||["en"]).map(x=>x.slice(0,2));S.lang=L.includes(q)?q:b.find(x=>L.includes(x))||"en"}
+if(!L.includes(S.lang)){const q=new URLSearchParams(location.search).get("lang");S.lang=L.includes(q)?q:"en"}
 const t=k=>T[k][L.indexOf(S.lang)]||T[k][0];
 const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),hm=d=>pad(d.getHours())+":"+pad(d.getMinutes());
 let month=iso(new Date()).slice(0,7),ans={};
@@ -2180,7 +2224,7 @@ const sorted=()=>[...S.days].sort((a,b)=>a.d===b.d?a.s.localeCompare(b.s):a.d.lo
 /* ---- frame ---- */
 function frame(){
   document.documentElement.lang=S.lang;document.documentElement.dir=["ur","ar"].includes(S.lang)?"rtl":"ltr";
-  $("head").textContent=t("head");$("sub").textContent=t("sub");$("lang").setAttribute("aria-label",t("lang")+": "+LN[L.indexOf(S.lang)]);$("lang").innerHTML=`<span>${LN[L.indexOf(S.lang)]}</span>${GLASS}`;
+  $("head").textContent=t("head");welShow();$("sub").textContent=t("sub");$("lang").setAttribute("aria-label",t("lang")+": "+LN[L.indexOf(S.lang)]);$("lang").innerHTML=`<span>${LN[L.indexOf(S.lang)]}</span>${GLASS}`;
   document.querySelectorAll("nav.bar button").forEach(b=>{b.querySelector("span").textContent=t("t_"+b.dataset.t);b.toggleAttribute("aria-current",false);if(b.dataset.t===(["job","portal"].includes(S.tab)?"home":S.tab))b.setAttribute("aria-current","page")});
   $("inst").textContent=$("insl").textContent=t("install");$("hero").hidden=!!FILL||S.tab!=="home";document.body.dataset.tab=S.tab;dress();
   if(FILL)return fillPage();
@@ -2349,7 +2393,7 @@ function help(){
 }
 
 /* ---- start ---- */
-$("lang").onclick=()=>askLang();
+$("lang").onclick=()=>askLang();$("wb").onclick=welSay;
 document.querySelectorAll("nav.bar button").forEach(b=>b.onclick=()=>go(b.dataset.t));
 setInterval(()=>{if(S.run&&$("clock"))$("clock").textContent=runText()},15000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&S.run&&$("clock"))$("clock").textContent=runText()});
@@ -2398,7 +2442,7 @@ $("hc").innerHTML=`<span>${S.country?esc(names(S.country)):t("country")}</span>$
   const i=new Image(),was=S.country;i.alt="";i.decoding="async";i.onload=()=>{if(shown!==was)return;box.append(i);requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.add("on")));setTimeout(()=>old.forEach(o=>o.remove()),900)};i.onerror=()=>old.forEach(o=>o.remove());
   const f=p[1].slice(5),w=innerWidth>760&&!p[4]?1280:960;i.src="https://upload.wikimedia.org/wikipedia/commons/"+(p[4]?p[1]:"thumb/"+p[1]+"/"+w+"px-"+f)}
 function setCountry(c){S.country=c;S.rates=null;S.cur="";put();frame()}
-function setLang(l){S.lang=l;S.picked=1;if(window.speechSynthesis)speechSynthesis.cancel();put();frame()}
+function setLang(l){S.lang=l;S.picked=1;if(window.speechSynthesis)speechSynthesis.cancel();put();frame();welSay()}
 /* first visit: start with the country of the phone's own clock. The person can change it at the top. */
 fetch("places.json").then(r=>r.json()).then(w=>{WORLD=w;if(!S.country&&!S.seen){try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone.replace("Calcutta","Kolkata").replace("Katmandu","Kathmandu").replace("Saigon","Ho_Chi_Minh").replace("Rangoon","Yangon").replace("Kyiv","Kiev");S.country=Object.keys(w).find(c=>w[c][3]===z)||""}catch(e){}}S.seen=1;put();frame()}).catch(()=>{});
 $("hc").onclick=()=>askCountry(S.country,setCountry);$("rw").onclick=()=>{go("hours")};$("re").onclick=()=>{tv={v:"list"};go("team")};
