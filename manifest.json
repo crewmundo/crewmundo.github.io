@@ -1,7 +1,7 @@
 {
  "id": "/",
- "name": "GlobeAid Desk",
- "short_name": "GlobeAid Desk",
+ "name": "CrewMundo",
+ "short_name": "CrewMundo",
  "description": "Work hours, payslips, team records and passport check for every country",
  "start_url": "./",
  "scope": "./",
