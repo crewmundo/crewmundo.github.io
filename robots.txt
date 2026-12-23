@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://globeaid-desk.github.io/sitemap.xml
