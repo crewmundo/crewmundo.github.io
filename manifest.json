@@ -6,6 +6,21 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
+ "share_target": {
+  "action": "./?share",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "files": [
+    {
+     "name": "pics",
+     "accept": [
+      "image/*"
+     ]
+    }
+   ]
+  }
+ },
  "background_color": "#EDF0F4",
  "theme_color": "#13233F",
  "shortcuts": [
