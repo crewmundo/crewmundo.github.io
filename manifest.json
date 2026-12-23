@@ -3,6 +3,12 @@
  "name": "CrewMundo",
  "short_name": "CrewMundo",
  "description": "Work hours, payslips, team records and passport check for every country",
+ "related_applications": [
+  {
+   "platform": "webapp",
+   "url": "https://crewmundo.github.io/manifest.json"
+  }
+ ],
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
