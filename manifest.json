@@ -51,6 +51,16 @@
    ]
   },
   {
+   "name": "Passport photo",
+   "url": "./photo/",
+   "icons": [
+    {
+     "src": "photo/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "Passport check",
    "url": "./?go=pass",
    "icons": [

@@ -149,6 +149,19 @@ textarea{font:inherit;color:inherit;border:1px solid #7D899C;border-radius:6px;p
 .mz,.mono{font-family:"OCR B",Consolas,"Roboto Mono","Courier New",monospace;letter-spacing:.02em}
 .mz{background:#fff;border:1px solid var(--line);padding:.8rem;font-size:clamp(.72rem,3.4vw,1rem);color:var(--mute);overflow:hidden;white-space:nowrap}.mz b{color:var(--ink);background:var(--amberbg)}
 .chk .ok b{color:var(--green)}.chk .no b{color:var(--red)}
+/* one thing for one person */
+.one{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem}.one .btn{margin:0;width:100%}
+.nd{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.7rem;align-items:end}.nd>input{width:1.5rem;height:1.5rem;min-height:1.5rem;margin:0 0 .7rem}
+body[data-tab=fill] nav.bar,body[data-tab=fill] footer,body[data-tab=fill] #inst,body[data-tab=fill] #insl,body[data-tab=fill] #acc{display:none!important}.box.row{align-items:center;justify-content:space-between}
+/* CIDB page inside the app */
+#cbx{position:fixed;inset:0;z-index:40;background:var(--steel);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.cbb{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.5rem .75rem;background:#fff;border-bottom:1px solid var(--line)}.cbb b{flex:1 1 8rem;min-width:0;overflow-wrap:anywhere}.cbb .btn{width:auto;margin:0}
+.cbf{position:relative;overflow:auto;background:#fff;direction:ltr}#cdot{position:sticky;top:0;left:0;display:block;width:3px;height:3px;margin-bottom:-3px;z-index:2}.cbf iframe{border:0;display:block}
+.wel{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem;margin-top:1.1rem;font-size:1.15rem}.wel button{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:0 .8rem;border:1.5px solid #fff;border-radius:8px;background:rgba(9,18,36,.45);color:#fff;font-weight:650;font-size:1rem;cursor:pointer}.wel button[hidden]{display:none}.vest .wel+h1{padding-top:1rem}.app .wel{margin-top:.8rem}.app .wel~.roles{margin-top:1.2rem}
+.mvp{display:grid;grid-template-columns:minmax(0,1fr) minmax(8rem,45%);gap:.6rem;align-items:center}.mvp span{overflow-wrap:anywhere}
+.ckh{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}.ckh b{flex:1 1 7rem;min-width:0;overflow-wrap:anywhere}.ckn{display:flex;flex-wrap:wrap;gap:.3rem .6rem;align-items:center}.ckn input{flex:1 1 9rem;width:auto;min-width:0}#ckp .btn,.ckh .btn{margin:0}
+.cki{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;padding:.5rem .75rem;background:#fff;border-bottom:1px solid var(--line);max-height:60vh;overflow:auto}.cki .ckh{flex:1 1 16rem}.cki .ckn input{max-width:11rem}.cki .btn{width:auto}.cki p{margin:0;padding:.4rem .7rem}.cki img{height:56px;border:1px solid var(--line);border-radius:4px}.stack>img{max-width:100%;max-height:26vh;margin:auto;border:1px solid var(--line);border-radius:4px}.ckx iframe{height:100%}
+.shp{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:.7rem;border-bottom:1px solid var(--line);padding-bottom:.8rem}.shp img{width:100%;max-height:9rem;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:4px}.shp .stack{gap:.4rem}.shp select{width:100%;min-width:0}.shp .miss{border-color:var(--red);background:var(--redbg)}
 /* home */
 #hero h1{font-size:clamp(1.8rem,7.4vw,3.2rem);letter-spacing:-.01em}html[lang=ur] #hero h1,html[lang=ar] #hero h1,html[lang=hi] #hero h1,html[lang=ne] #hero h1,html[lang=bn] #hero h1{letter-spacing:0}
 .roles button:first-child{background:var(--go);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
@@ -214,6 +227,21 @@ nav.bar button{flex:0 0 auto;max-width:none;min-height:64px;grid-auto-flow:colum
 .rec table{margin-top:4mm}.slip.pg img{display:block;max-width:100%;max-height:255mm;margin:3mm auto 0;object-fit:contain}#paper .rec .sh h1{font-size:18pt}
 .fn{margin-top:2mm;font-size:8.5pt}
 }
+.dkg{padding-block:.5rem;border-top:1px solid var(--line)}.dkg:first-child{border-top:0;padding-top:0}.dkg h3,.sl h3{margin:0}.dcs select{width:100%;font-size:.86rem;padding:.3rem}.slh{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.camv{width:100%;position:relative;background:#000;border-radius:8px;overflow:hidden}.camv video{display:block;width:100%;max-height:58vh;object-fit:contain}.camv i{position:absolute;inset:8%;border:3px solid #fff;border-radius:10px;opacity:.85;pointer-events:none}.camv.oval i{inset:7% 26%;border-radius:50%}.camv.oval video{transform:scaleX(-1)}.camb img{width:100%;max-height:58vh;object-fit:contain;background:#000;border-radius:8px}
+.al .man .t{white-space:nowrap}
+.flc{display:flex;gap:.9rem;align-items:center;font-size:1.1rem}.flc img{max-width:9rem;max-height:4.500rem;object-fit:contain}.flc p{margin:.2rem 0 0;font-size:.95rem}
+.bsr{display:grid;grid-template-columns:6.5rem 1fr 3rem;gap:.6rem;align-items:center;padding:.2rem 0;font-size:.95rem}.bsr i{height:.7rem;background:var(--steel);border-radius:3px;overflow:hidden}.bsr u{display:block;height:100%;background:var(--blue,#0b3b8f)}.bsr b{text-align:end}
+.bsr.bc{grid-template-columns:8.5rem 1fr 3rem 3rem}.bsr.bh{font-size:.85rem;color:var(--mute)}.bsr.bh i{background:none}
+.ck.nt{grid-column:1/-1;display:flex;gap:.6rem;align-items:center;justify-content:flex-start}.ck.nt span{white-space:nowrap}
+.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}.two2 .btn{width:100%}@media(max-width:430px){.two2{grid-template-columns:1fr}}
+.dvm{height:8px;border-radius:4px;background:var(--steel);overflow:hidden}.dvm i{display:block;height:100%;background:var(--go)}.dva{border-top:1px solid var(--steel);padding-top:12px}.dvok{font-weight:600;white-space:nowrap}.dvn{width:100%;border:0;text-align:start;font:inherit;font-weight:600;cursor:pointer}
+/* coloured marks on the tiles */
+.tiles [data-go] .ti{border-radius:14px;background:linear-gradient(150deg,#12B5A0,#0B7F8C)}
+.tiles [data-go=photo] .ti{background:linear-gradient(150deg,#FF9A3D,#E8541F)}.tiles [data-go=hours] .ti{background:linear-gradient(150deg,#3E8BFF,#1F55D6)}.tiles [data-go=pay] .ti{background:linear-gradient(150deg,#2FBF71,#11804A)}.tiles [data-go=team] .ti{background:linear-gradient(150deg,#8F6BFF,#5B36CF)}.tiles [data-go=pass] .ti{background:linear-gradient(150deg,#F0567A,#BE1F4D)}.tiles [data-go=job] .ti{background:linear-gradient(150deg,#F5B21C,#B9770A)}
+dialog.wide{width:min(980px,100% - 1rem);padding:1rem}.hl{display:flex;align-items:center;justify-content:space-between;gap:.75rem}.hl h2{margin:0;min-width:0;overflow-wrap:anywhere}
+.aps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}.aps .ck{display:grid;gap:.35rem;justify-items:center;text-align:center;border:1px solid var(--line);border-radius:12px;padding:.6rem}.aps img{width:92px;height:118px;object-fit:cover;border-radius:6px}.aps small{display:block;color:#A3310F}
+#pt1 svg{width:20px;height:20px;vertical-align:-4px}
 
 .tw th{font-weight:750;border-bottom:2px solid var(--ink)}
 .art{padding-block:1.5rem;display:grid;gap:1rem}
@@ -241,6 +269,6 @@ nav.bar button{flex:0 0 auto;max-width:none;min-height:64px;grid-auto-flow:colum
 <h2>For employers</h2>
 <p>Look at the original, then give it back. The International Labour Organization counts keeping a worker's passport as a sign of forced labour. Check the work permit as well, on the immigration site of the country where the work is. The app links to these pages for the Gulf countries, Singapore and Malaysia.</p>
 <p><a class="btn k" href="./">Check a passport in the app</a></p></main>
-<footer><div class="w"><div class="f"><a href="overtime-pay-by-country.html">Overtime pay by country</a><a href="fake-overseas-job-offers.html">How to spot a fake overseas job offer</a><a href="keep-your-own-work-record.html">Why you should keep your own work record</a><a href="free-payslip-maker.html">Free payslips from an Excel timesheet</a><a href="passport-number-check.html">How to check a passport number</a><a href="about.html">About and privacy</a><a href="https://globeaid.github.io/">GlobeAid emergency numbers</a></div></div></footer>
+<footer><div class="w"><div class="f"><a href="photo/">Passport photo size for every country</a><a href="overtime-pay-by-country.html">Overtime pay by country</a><a href="fake-overseas-job-offers.html">How to spot a fake overseas job offer</a><a href="keep-your-own-work-record.html">Why you should keep your own work record</a><a href="free-payslip-maker.html">Free payslips from an Excel timesheet</a><a href="passport-number-check.html">How to check a passport number</a><a href="about.html">About and privacy</a><a href="https://globeaid.github.io/">GlobeAid emergency numbers</a></div></div></footer>
 </body>
 </html>
