@@ -1,5 +1,5 @@
 /* Keeps the photo tool on the device. With internet, the newest version is used. */
-const BOX="cwphoto-1",LIB="cwphoto-lib",FILES=["./","tool.js","tool.css","face.tflite","manifest.json","icon-192.png","icon-512.png"];
+const BOX="cwphoto-3",LIB="cwphoto-lib",FILES=["./","tool.js","tool.css","face.tflite","manifest.json","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(BOX).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("cwphoto-")&&x!==BOX&&x!==LIB).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET")return;
