@@ -1,0 +1,10 @@
+/* Keeps the app on the phone so it opens without internet. */
+const V="mpc-01fbd6ad",F=["./","urdu.woff2","manifest.json","icon-192.png","icon-512.png","privacy.html"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(V).then(c=>c.addAll(F.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("mpc-")&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{const u=new URL(e.request.url);if(e.request.method!=="GET"||u.origin!==location.origin||!u.href.startsWith(self.registration.scope))return;const nav=e.request.mode==="navigate",home=nav&&!u.pathname.endsWith("privacy.html");
+  e.respondWith((async()=>{const c=await caches.open(V),hit=await c.match(home?"./":e.request,{ignoreSearch:true});if(!home&&hit)return hit;if(home){try{const r=await Promise.race([fetch(e.request),new Promise((_,n)=>setTimeout(()=>n(0),hit?3000:20000))]);if(r.ok)return r}catch(x){}if(hit)return hit}return fetch(e.request)})())});
+const tell=async()=>{const c=await caches.open("mpcrem"),r=await c.match("rem");if(!r)return;const o=await r.json(),n=new Date(),d=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");if(!o.on||n.getHours()<o.h||o.last>=d)return;const s=await c.match("said");if(s&&await s.text()===d)return;await c.put("said",new Response(d));await self.registration.showNotification("My Punch Card",{body:o.t,icon:"icon-192.png",badge:"icon-192.png",tag:"rem"})};
+self.addEventListener("message",e=>{if(e.data==="rem")e.waitUntil(tell())});
+self.addEventListener("periodicsync",e=>{if(e.tag==="mpc-rem")e.waitUntil(tell())});
+self.addEventListener("notificationclick",e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:"window"}).then(l=>{const w=l.find(x=>x.url.startsWith(self.registration.scope));return w?w.focus():self.clients.openWindow("./")}))});
